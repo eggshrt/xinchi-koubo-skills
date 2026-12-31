@@ -16,6 +16,7 @@ Implements 11 blocking gates:
           9C L3 rule-drift ban (至少两处点缀/饰品, approved_exception, 伊阿宋).
   Gate 10: L2 -> L3 context-explosion guard — any L3 file >4000 chars referenced from L2 MUST include #Lstart-Lend.
   Gate 11: Studio lighting consistency — unified 5400K across L2 & examples (no 5500K/5600K) and no L2_01 vs L2_08 left/right clash.
+  Gate 12: Skill 1 pure bare-face guard — zero unnegated pseudo-makeup triggers (原生裸感/暖玫瑰粉/纤长睫毛/向上微翘/饱满卧蚕/丝缎光泽/下唇微柔光) in Skill 1 SKILL/L1/L2/examples.
 """
 
 from __future__ import annotations
@@ -77,6 +78,10 @@ GATE6_L3_CONFLICT = re.compile(
 )
 
 GRAMMAR_WRECK_RE = re.compile(r"具体织物（如纯棉|[涤棉毛]精纺纯棉")
+
+GATE12_PSEUDO_MAKEUP = re.compile(
+    r"原生裸感|少女裸感|暖玫瑰粉|暖玫瑰裸棕|淡裸粉柔润|浅嫩粉水润唇|原生纤长睫毛|向上微翘|饱满卧蚕|健康水润|丝缎光泽"
+)
 
 NEGATIVE_FABRIC_CUES = (
     "禁", "严禁", "不要", "不得", "不可", "避免", "勿用", "拒绝", "绝不", "不能",
@@ -362,6 +367,13 @@ class Auditor:
                     if re.search(r"(?<![0-9A-Za-z])5[56]00K(?![0-9A-Za-z])", line):
                         self.err(11, f"{rel_md}:L{lineno}: drifted color temp (use 5400K) -> {line.strip()[:80]}")
 
+            # Gate 12: Skill 1 anti-pseudo-makeup trigger guard (pure bare-face enforcement)
+            if skill_name == "人像资产-通用母图" and (md == skill_md or md == routing_md or is_in_cards or is_in_examples):
+                for lineno, line in enumerate(txt.splitlines(), 1):
+                    m12 = GATE12_PSEUDO_MAKEUP.search(line)
+                    if m12 and not any(cue in line for cue in NEGATIVE_FABRIC_CUES):
+                        self.err(12, f"{rel_md}:L{lineno}: unnegated pseudo-makeup trigger '{m12.group(0)}' in Skill 1 -> {line.strip()[:80]}")
+
     def run(self) -> int:
         if not SKILLS_DIR.exists():
             self.err(2, f"skills directory not found at {SKILLS_DIR}")
@@ -371,7 +383,7 @@ class Auditor:
         for sdir in skill_dirs:
             self.check_skill(sdir)
 
-        print(f"Audited {len(skill_dirs)} skills in {self.rel(SKILLS_DIR)} (11 gates, strict_l2={self.strict_l2})")
+        print(f"Audited {len(skill_dirs)} skills in {self.rel(SKILLS_DIR)} (12 gates, strict_l2={self.strict_l2})")
         print(f"Errors: {len(self.errors)} | Warnings: {len(self.warnings)}")
         for e in self.errors:
             print(e)
