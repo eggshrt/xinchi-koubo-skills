@@ -1,4 +1,3 @@
-<!-- source-id: wearable-footwear-30; revision: 7f3a3ae1c751ca91a1f9657ba78a5f1018d2eace5bab40d3dc85d5b56d46d584 -->
 # 鞋履结构与接地规则
 
 适用：鞋、靴、凉鞋及特殊功能鞋。鞋履独立成项，不以“低跟鞋”“皮靴”结束设计，也不按职业或性别硬选鞋型。

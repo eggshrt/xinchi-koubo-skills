@@ -1,4 +1,3 @@
-<!-- source-id: wearable-hand-wrist-22; revision: cd28fc1f8a0e0c2c55cbac53bb76e3374d71ae715c18a0e51f1ad5228f3258cd -->
 # 手指、手部与腕部部位规则
 
 适用：手套、戒指、手链、手表、护腕等。手指、手掌和手腕分别占位，不把握持道具当穿戴饰品。

@@ -1,4 +1,3 @@
-<!-- source-id: wearable-waist-23; revision: c0c359c4d39afcdbd7e37c623eafac76f5f7bb15ab3c3f506883d6e634e6ce36 -->
 # 腰部结构、腰饰与挂载规则
 
 适用：腰带/腰封、悬挂饰物、功能挂载和腰裙。先把主衣本身的腰线、省道、接缝与另戴腰件分开。
